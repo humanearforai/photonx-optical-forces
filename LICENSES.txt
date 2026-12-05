@@ -1,0 +1,11 @@
+© 2026 François McCluskey.
+Original Python source files: MIT, full terms in LICENSE-MIT.txt.
+Original note, figures, numerical data, reports and metadata: CC BY 4.0.
+License text: https://creativecommons.org/licenses/by/4.0/legalcode
+Attribution: François McCluskey, Photon X technical note, version 1.0.0,
+DOI 10.5281/zenodo.24873943. Identify modifications and retain notices.
+Referenced papers are not relicensed. NumPy, Python, Pillow and ReportLab
+are external dependencies, not vendored; their licenses remain unchanged.
+Windows fonts are not bundled. No third-party license notice was removed
+from the archived optical source copies; their bytes are preserved.
+The study and code received AI assistance as documented in the note.

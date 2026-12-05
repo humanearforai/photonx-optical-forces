@@ -1,0 +1,166 @@
+{
+  "version": "1.0.0",
+  "doi": "10.5281/zenodo.24873943",
+  "files": [
+    {
+      "path": ".gitignore",
+      "size": 21,
+      "sha256": "01d8d0360f02a0c00e236a4eb2a1d8bdf83377acf442eaafad7a136bf14d6bb0"
+    },
+    {
+      "path": "build_note.py",
+      "size": 7641,
+      "sha256": "474f191faebcab5deb9d3b41a2fa89c423706bb7b21e064ca229921388028d01"
+    },
+    {
+      "path": "collective/CONTROLE_ANALYTIQUE.txt",
+      "size": 4528,
+      "sha256": "5047682716c0757ad9751eb6cfccb79ada971ebd2dd5f9a37cacb224a61ed80a"
+    },
+    {
+      "path": "collective/verification.json",
+      "size": 916,
+      "sha256": "4b284ce902221d1b5b8ec58d07e22c13e8085cacd46692d32d39e83bdfc192a5"
+    },
+    {
+      "path": "collective/verifier_matrices.py",
+      "size": 1401,
+      "sha256": "56b34d248a16f81ceb3b99f9141a73be9d8b8f0136a47a4e8e7a18fb77e7aaad"
+    },
+    {
+      "path": "figures/forces.png",
+      "size": 49841,
+      "sha256": "ed754b30a552fb016b11447b37a95cdac7ea689729bf179b701d3cca3ea0f8c1"
+    },
+    {
+      "path": "figures/modes.png",
+      "size": 92677,
+      "sha256": "fedea8d3cef117d4e9580fd13b1cfb668834b7e194ea6b4a3250f583fbed4a02"
+    },
+    {
+      "path": "LICENSE-MIT.txt",
+      "size": 1097,
+      "sha256": "0e7bc58b70593b4f1193da1ff059e54c0f2be2c54c5d12c8d868928a878caf4b"
+    },
+    {
+      "path": "LICENSES.txt",
+      "size": 751,
+      "sha256": "00d8fb1d1fcf00d6588f18f3ac8b75d39ff1ec8f736670d4f936af392948921d"
+    },
+    {
+      "path": "metadata_soumission.json",
+      "size": 1210,
+      "sha256": "402dba66c5f97f9ae841865602f83dd239b7868527319e0126c7d00f69ac630d"
+    },
+    {
+      "path": "NOTE_SOURCE.txt",
+      "size": 19754,
+      "sha256": "9f7813baa5e8a908cb80118391bc88e4b2894e7a44de3a99970ca2a25375ad63"
+    },
+    {
+      "path": "output/PhotonX_note_technique_1.0.0.pdf",
+      "size": 366354,
+      "sha256": "6277fbbfee6e5bf06cb1e1a1c201dae39589c2123d540e097a26fb02d0c0998f"
+    },
+    {
+      "path": "pack_submission.py",
+      "size": 1370,
+      "sha256": "622d5ada72f292356573c69cf6c845802142224ad7296d773805368b33765c4d"
+    },
+    {
+      "path": "README.md",
+      "size": 1790,
+      "sha256": "a0c5cfc379a69ff3ed25068717ede67ffa46f812c1f09757a77d75d52e622fab"
+    },
+    {
+      "path": "README_SOUMISSION.txt",
+      "size": 2764,
+      "sha256": "ddaf9039433f0eb700f1c3c77e95b124287ae632ec3906f4def20fd935c41ebb"
+    },
+    {
+      "path": "replication/modes_dx0.375.npz",
+      "size": 3394113,
+      "sha256": "6ead4f08705225feba7a17c639baed1c6ced7e806279298dab254e51f989d210"
+    },
+    {
+      "path": "replication/modes_dx0.5.npz",
+      "size": 1894131,
+      "sha256": "1f22dc746c761464ca5515bdf0cea25afb9c2226e00d11ddff58fe662c819239"
+    },
+    {
+      "path": "replication/progress.json",
+      "size": 6694,
+      "sha256": "5bca4470586d82302f483e7bc1c4fbe4476fe8467eb4f508889c65f1931bd0aa"
+    },
+    {
+      "path": "replication/PROTOCOLE.txt",
+      "size": 2203,
+      "sha256": "e8f06b7a2c424d2ce0e3220e52400c8865e1157764c4e90e3f262e94446c2ab9"
+    },
+    {
+      "path": "replication/RAPPORT_REPLICATION.txt",
+      "size": 9097,
+      "sha256": "8464fb434cc2c7e421d6daf10805e5042d48e57df48f2b5c39ede2953c328b30"
+    },
+    {
+      "path": "replication/README.txt",
+      "size": 2759,
+      "sha256": "93ac0656d3d420f24a534136c442b2403810a5e5794e6999f12dce4aca076524"
+    },
+    {
+      "path": "replication/reproduce.py",
+      "size": 6682,
+      "sha256": "4fdf2eb5bb7fcc7a363225e8ea544ea4449f7b794427d7297d2923856c1a2994"
+    },
+    {
+      "path": "replication/results.json",
+      "size": 10839,
+      "sha256": "b1050e0e3a307cba979fd8f7864053428695401fde869a8b5ed469aea7a61939"
+    },
+    {
+      "path": "replication/source_integrity.json",
+      "size": 1333,
+      "sha256": "350d6f5d5a88536abf8316d310319012d7469eed802b65dbb0a2bbbb4260c8f5"
+    },
+    {
+      "path": "replication/sources/controle_compatibilite.py",
+      "size": 1909,
+      "sha256": "4fa2b91275dd65b8095fe6ab77da0c0e37f46630e20a2847181cc0a2ecdbb6a1"
+    },
+    {
+      "path": "replication/sources/controle_evanescent.py",
+      "size": 3275,
+      "sha256": "f08e61c185183d336b0efae2e45d1d89e305ef84c5509e58f58b46dd28c1d8ad"
+    },
+    {
+      "path": "replication/sources/coupler_r2.py",
+      "size": 2226,
+      "sha256": "0e3ccb1443670f4cff3264e528ea3f52ee47afe31e6e2742ad87a802d1df3540"
+    },
+    {
+      "path": "replication/sources/optics_core.py",
+      "size": 10184,
+      "sha256": "40c9f5c8fd6367a1623a0c0ded69418c6f3ef6e3ee172b541457498820197526"
+    },
+    {
+      "path": "replication/sources/reference_results.json",
+      "size": 675,
+      "sha256": "13081abfe95421bdb1eadad9d00909c00b8151424c2ad0e7f95ed4cf3d117d20"
+    },
+    {
+      "path": "requirements.txt",
+      "size": 85,
+      "sha256": "76e53249ce738d62d91053eadaf1a421737cc337b6cebedfac10f3e8b23c952f"
+    },
+    {
+      "path": "SUIVI_RELECTURE.txt",
+      "size": 972,
+      "sha256": "94234b3ce1cd9404a8929079ca72114c37c5c52711c974a069daccd91045d9ae"
+    },
+    {
+      "path": "verifier_manifest.py",
+      "size": 385,
+      "sha256": "349d872371861d96c3d56c2850c1c98ac0df82fad5d401014217c34e1788b180"
+    }
+  ]
+}

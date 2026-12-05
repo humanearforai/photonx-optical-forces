@@ -1,0 +1,2 @@
+numpy==2.3.5
+# Optional PDF rendering: Pillow, reportlab (see build_note.py fonts)

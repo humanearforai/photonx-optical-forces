@@ -1,0 +1,34 @@
+REPLICATION BORNEE PHOTON X — protocole avant execution, 2026-12-05
+
+But : reexecuter les modes de la paire et verifier les derivees, les unites,
+le raffinement et le classement mecanique sans modifier les sources originales.
+Independance : nouvelle conduite de verification et nouveau script d'analyse,
+mais solveur spectral et initialisation R2b conserves byte pour byte. Ce n'est
+pas une reimplementation independante du probleme aux valeurs propres.
+
+Lot fige : 6 resolutions neuves, separation des axes s=10 um, diametre de
+contraste gaussien 1/e=6 um, delta n=.0015, lambda=.635 um. Domaine demande
+128 um, dx=.5 aux s=10,9.9,10.1,9.95,10.05 ; dx=.375 au centre seulement.
+Grille FFT periodique ; le constructeur arrondit N a un entier pair, donc
+dx=.375 donne N=342 et largeur reelle128.25 um (pas128 exactement).
+Tolerance residuelle 1e-11 /um, 200 iterations de raffinement maximum.
+Budget : 6 solves seulement, budget global indicatif600 s controle entre
+resolutions, aucune expansion automatique. Sauvegarde JSON apres chaque solve.
+
+Controles : normalisation, parite, residu de l'operateur FFT recalcule;
+HF analytique avec les deux beta, FD de beta a h=.1/.05 um;
+controle distinct du profil par differences finies a h=.001 um sans nouveau
+solve ; poids aux bords et queue spectrale a s10 pour expliquer l'accord.
+Tangente mecanique depuis difference des HF aux s10+-h ; contre-calcul par
+seconde difference des beta, signalant sa cancellation numerique.
+Force / longueur / puissance = (1/omega) d beta_SI / d s_SI,
+conversion derivee um^-2 vers m^-2:1e12 ; tangente um^-3 vers m^-3:1e18.
+Puissances modales et frequence maintenues, pas actions fixes en systeme ferme.
+Fraction paire d'equilibre calculee depuis les forces, tenue fixe lors des
+derivees. Classement par signe de la tangente calculee, pas impose dans code.
+Travail virtuel : s=Y2-Y1, forces(-f,f), translation commune non chargee.
+
+Pas de nouvelle physique vectorielle, controle experimental, preuve de
+convergence globale, extension six modes ni comparaison de duree de vie.
+Ne pas interpreter l'accord tres fin entre deux maillages spectraux lisses
+comme une erreur physique de cet ordre. Pas de UI ni transfert externe.

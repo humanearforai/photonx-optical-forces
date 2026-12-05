@@ -1,0 +1,29 @@
+{
+  "sources": [
+    {
+      "original_relative_to_research": "revision-R2b-phases-2026-11-27/optics_core.py",
+      "copy_relative_to_replication": "sources/optics_core.py",
+      "sha256": "40c9f5c8fd6367a1623a0c0ded69418c6f3ef6e3ee172b541457498820197526",
+      "copy_identical_after_execution": true
+    },
+    {
+      "original_relative_to_research": "revision-R2b-phases-2026-11-27/coupler_r2.py",
+      "copy_relative_to_replication": "sources/coupler_r2.py",
+      "sha256": "0e3ccb1443670f4cff3264e528ea3f52ee47afe31e6e2742ad87a802d1df3540",
+      "copy_identical_after_execution": true
+    },
+    {
+      "original_relative_to_research": "chu-cartouche-mecanique-r04-2026-12-05/controle_evanescent.py",
+      "copy_relative_to_replication": "sources/controle_evanescent.py",
+      "sha256": "f08e61c185183d336b0efae2e45d1d89e305ef84c5509e58f58b46dd28c1d8ad",
+      "copy_identical_after_execution": true
+    },
+    {
+      "original_relative_to_research": "chu-cartouche-mecanique-r04-2026-12-05/controle_compatibilite.py",
+      "copy_relative_to_replication": "sources/controle_compatibilite.py",
+      "sha256": "4fa2b91275dd65b8095fe6ab77da0c0e37f46630e20a2847181cc0a2ecdbb6a1",
+      "copy_identical_after_execution": true
+    }
+  ],
+  "original_reference_json_hashes_still_match": true
+}

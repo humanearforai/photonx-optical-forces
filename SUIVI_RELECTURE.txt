@@ -1,0 +1,13 @@
+SCIENTIFIC REVIEW RECORD — 2026-12-05
+Claude read the draft note, replication report/protocol/README, reproduce.py
+and results.json. Earlier optical source copies were also read. No solver or
+script was executed by Claude. He checked arithmetic and requested three
+clarifications: same-solver rerun, exact scope of his review, tangent on one
+transverse grid without an independent box-width test. All were incorporated.
+The corrected text received a completed follow-up review: no remaining material
+error identified. Claude read NOTE_SOURCE, report extracts, README and manifest,
+not PDF/ZIP/NPZ. Converted text does not prove byte-level hashes.
+The authorship, licensing and DOI changes following that review do not alter
+the numerical results. Final PDF was visually checked separately by Codex.
+Bibliography was checked against primary sources; Favuzzi comparison is limited
+to the original abstract. No claim of peer review or experimental validation.

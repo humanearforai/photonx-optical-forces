@@ -1,0 +1,34 @@
+{
+  "title": "Forces optiques et compatibilité mécanique dans un modèle scalaire Photon X : calcul reproductible et limites",
+  "creators": [
+    {
+      "name": "McCluskey, François",
+      "type": "personal",
+      "affiliation": null
+    }
+  ],
+  "resource_type": "publication-technicalnote",
+  "version": "1.0.0",
+  "preparation_date": "2026-12-05",
+  "language": "fra",
+  "keywords": [
+    "optical forces",
+    "evanescent coupling",
+    "scalar waveguide model",
+    "reproducibility",
+    "optomechanics"
+  ],
+  "license": {
+    "note_figures_data": "CC-BY-4.0",
+    "original_code": "MIT"
+  },
+  "doi": "10.5281/zenodo.24873943",
+  "submission_choice": "independent technical note; do not replace existing gravity or majority-vote publications",
+  "author_source": "https://zenodo.org/api/records/24800876",
+  "existing_records": [
+    "https://zenodo.org/records/24800876",
+    "https://zenodo.org/records/24848696"
+  ],
+  "assistant_disclosure": "Codex preparation and second-agent rerun with same solver; Claude text/code review and manual arithmetic, no solver execution by Claude",
+  "repository": "https://github.com/humanearforai/photonx-optical-forces"
+}

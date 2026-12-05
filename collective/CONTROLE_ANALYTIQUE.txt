@@ -1,0 +1,66 @@
+5 décembre 2026 — ensemble des battements, complément conditionnel borné
+Protocole: vérifier seulement les matrices3x3 et le changement cinématique ci-dessous.
+Aucun solveur de propagation, aucune trajectoire mobile, aucun étalon choisi pour une cible.
+Origine: contrôle analytique indépendant transmis par la coordination; facteurs recoupés
+ici par algèbre puis multiplication des matrices. Pas un Hamiltonien retrouvé dans R2b.
+
+1. Deux guides: une horloge peut rester sans effort de battement
+Omega=omega_bar(s) I+g(s) sigma_x, H=Ps²/(2mu)+a†Omega a.
+Dans la base propre FIXE de sigma_x, J+=|a+|² et J-=|a-|² sont exactement constants
+dans ce modèle, même pour s variable. N=J++J-, C=J+-J-.
+F_s=-N omega_bar'-C g'. Un lancement sur un seul guide a C=0: transfert possible
+entre guides, mais aucune force provenant de g'; omega_bar' peut encore agir.
+Le terme g temporel en s^-1 n'est pas kappa spatial en m^-1. Il reste à dériver.
+Une asymétrie Omega=omega_bar I+g sigma_x+Delta sigma_z permet un élément mécanique
+hors diagonale d'amplitude |Delta g'-g Delta'|/sqrt(g²+Delta²), si le dénominateur
+est non nul. Asymétrie constante ne garantit pas force: occupations/cohérences comptent.
+
+2. Trois guides partageant vraiment le guide central
+Positions transverses Y1,Y2,Y3, axes parallèles, longueurs/orientations idéalisées fixes.
+q1=Y2-Y1, q2=Y3-Y2, q+=(q1+q2)/sqrt2, q-=(q1-q2)/sqrt2.
+Omega=omega0 I+g(q1) A12+g(q2) A23, Aij=|i><j|+|j><i|.
+C'est une NOUVELLE fermeture temporelle de guides couplés, pas le code R2b converti.
+omega0 constant; domaine omega0>sqrt2|g| à gaps égaux pour positivité des fréquences.
+À q1=q2=d: v+=(1,sqrt2,1)/2, v0=(1,0,-1)/sqrt2, v-=(1,-sqrt2,1)/2.
+Fréquences omega0+sqrt2g, omega0, omega0-sqrt2g.
+À q+ fixé: D-=∂q-Omega=g'/sqrt2(A12-A23).
+<v+|A12-A23|v0>=1, <v-|A12-A23|v0>=-1.
+Le mouvement collectif q+ donne D+=g'/sqrt2(A12+A23), diagonal dans cette base,
+valeurs propres (g',0,-g'). Le mouvement différentiel a bien un couplage non diagonal.
+
+3. Un seul état cohérent admissible, effort calculé
+a(0)=sqrt(N/2)(v++v0), géométrie GELÉE pour cette formule seulement.
+Q-(t)=-N g'/sqrt2 cos(sqrt2 g t).
+Q+(t)=-N g'/2, non oscillant. L'énergie initiale est N(omega0+g/sqrt2).
+N a l'unité J.s, g etomega0 enrad/s, g' en(rad/s)/m, Q enN.
+La préparation utilise deux modes globaux d'un même système, pas des phases choisies
+indépendamment pour les deux interfaces. Une occupation d'un seul guide n'est pas
+équivalente: graphe biparti réel, phases en quadrature => Re(a1* a2)=Re(a2* a3)=0,
+donc efforts de couplage nuls dans CE modèle sans termes diagonaux dépendant des gaps.
+La cohérence et le mouvement chargé comptent, pas le seul nombre de battements.
+
+4. Compatibilité, inerties, énergie mobile
+Pour f_alpha=-a†∂q_alpha Omega a, forces des trois corps:
+FY=(-f1, f1-f2, f2). Somme nulle et FY·deltaY=f1 deltaq1+f2 deltaq2.
+Le guide2 possède UN déplacement commun à ses deux interfaces. Aucun port indépendant.
+Pour X=(Y1+Y2+Y3)/3 et trois masses m:
+T=3m Xdot²/2 + m q+dot²/2 + m q-dot²/6.
+Masses réduites mu+=m, mu-=m/3. Pas de ressort ajouté.
+La fermeture mobile est H=sum Pi²/(2m)+a†Omega(q(Y))a,
+Ydot=Pi/m, Pidot=-a†∂YiOmega a, i adot=Omega a.
+H,N etsum Pi sont conservés dans cette action autonome et invariante par translation.
+Lorsque les gaps bougent, les amplitudes et fréquences évoluent ensemble: la formule
+cosinus gelée n'est PLUS une solution exacte de ce problème. Q+ non nul interdit de
+déduire un équilibre durable de la seule oscillation Q-. Pas de propulsion nette.
+Le champ nul est invariant. L'énergie initiale ou la source doit toujours être comptée.
+
+5. Verdict et portée
+Un battement collectif peut fournir un effort interne oscillant si la dérivée mécanique
+est non diagonale dans les modes globaux. La paire symétrique ne l'excluait pas.
+Ce complément prouve une possibilité dans une action définie; il ne démontre ni la
+bonne matrice temporelle Photon X, ni son taux, ni un état lié, ni une loi gravitationnelle.
+L'enveloppe a†Omega a omet les termes de somme/doubles fréquences du champ réel; les
+sources2omega LC/A déjà archivées appartiennent à une autre action, à ne pas amalgamer.
+Pour aller du code R2b à cette action: préciser trajet/bords temporels, dispersion,
+normalisation d'action et mobilité des guides. Ne pas convertir beta enomega par une
+vitesse arbitraire. Les six coupleurs séquentiels ne sont pas un résonateur déjà défini.

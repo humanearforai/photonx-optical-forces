@@ -1,0 +1,380 @@
+{
+  "status": "completed",
+  "execution_utc": "2026-12-05T20:11:15.134568+00:00",
+  "provenance": "New agent analysis and real rerun of copied R2b solver, not independent eigensolver implementation",
+  "versions": {
+    "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+    "numpy": "2.3.5",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "executable": "python.exe"
+  },
+  "source_sha256": {
+    "controle_compatibilite.py": "4fa2b91275dd65b8095fe6ab77da0c0e37f46630e20a2847181cc0a2ecdbb6a1",
+    "controle_evanescent.py": "f08e61c185183d336b0efae2e45d1d89e305ef84c5509e58f58b46dd28c1d8ad",
+    "coupler_r2.py": "0e3ccb1443670f4cff3264e528ea3f52ee47afe31e6e2742ad87a802d1df3540",
+    "optics_core.py": "40c9f5c8fd6367a1623a0c0ded69418c6f3ef6e3ee172b541457498820197526",
+    "reference_results.json": "13081abfe95421bdb1eadad9d00909c00b8151424c2ad0e7f95ed4cf3d117d20"
+  },
+  "runs": [
+    {
+      "s_um": 10.0,
+      "dx_um": 0.5,
+      "n": 256,
+      "width_actual_um": 128.0,
+      "beta_per_um": [
+        14.420450618815886,
+        14.419621833611071
+      ],
+      "eps_per_um": [
+        0.004208669822470624,
+        0.0033796665211708317
+      ],
+      "hf_beta_s_per_um2": [
+        -0.00016372596960990705,
+        0.00014870919553659954
+      ],
+      "profile_fd_h_um": 0.001,
+      "profile_fd_beta_s_per_um2": [
+        -0.00016372596896514844,
+        0.00014870919353136182
+      ],
+      "profile_fd_minus_analytic": [
+        6.447586063142163e-13,
+        -2.0052377184935632e-12
+      ],
+      "parity": [
+        1.0000000000000002,
+        -1.0
+      ],
+      "gram_error_max": 4.3853809472693683e-14,
+      "recomputed_residual_per_um": [
+        6.477424394130443e-13,
+        8.977588233211264e-12
+      ],
+      "iterations": 295,
+      "power_outside_central_96um_square": [
+        2.0162102330589148e-14,
+        5.456700419370281e-13
+      ],
+      "fractional_power_above_half_Nyquist": [
+        1.394255631844562e-13,
+        1.2116915694649438e-13
+      ],
+      "solver_seconds": 8.27511719998438
+    },
+    {
+      "s_um": 9.9,
+      "dx_um": 0.5,
+      "n": 256,
+      "width_actual_um": 128.0,
+      "beta_per_um": [
+        14.420467350031513,
+        14.419606713032667
+      ],
+      "eps_per_um": [
+        0.004225405931596111,
+        0.0033645424063243994
+      ],
+      "hf_beta_s_per_um2": [
+        -0.00017095576516739305,
+        0.0001537233445355712
+      ],
+      "profile_fd_h_um": 0.001,
+      "profile_fd_beta_s_per_um2": [
+        -0.00017095576450078658,
+        0.00015372334242685055
+      ],
+      "profile_fd_minus_analytic": [
+        6.66606472712189e-13,
+        -2.1087206416789406e-12
+      ],
+      "parity": [
+        1.0000000000000004,
+        -1.0
+      ],
+      "gram_error_max": 3.730349362740526e-14,
+      "recomputed_residual_per_um": [
+        6.118744483387708e-13,
+        9.421752327185725e-12
+      ],
+      "iterations": 295,
+      "power_outside_central_96um_square": [
+        1.8322809381522028e-14,
+        5.637350880891964e-13
+      ],
+      "fractional_power_above_half_Nyquist": [
+        1.4758016461908697e-13,
+        1.0615909701180838e-13
+      ],
+      "solver_seconds": 6.888770299963653
+    },
+    {
+      "s_um": 10.1,
+      "dx_um": 0.5,
+      "n": 256,
+      "width_actual_um": 128.0,
+      "beta_per_um": [
+        14.420434593630903,
+        14.419636459070976
+      ],
+      "eps_per_um": [
+        0.004192639968693123,
+        0.0033942954168069634
+      ],
+      "hf_beta_s_per_um2": [
+        -0.00015683239625571434,
+        0.000143821010994497
+      ],
+      "profile_fd_h_um": 0.001,
+      "profile_fd_beta_s_per_um2": [
+        -0.00015683239557467903,
+        0.00014382100915148136
+      ],
+      "profile_fd_minus_analytic": [
+        6.810353062741692e-13,
+        -1.843015648948787e-12
+      ],
+      "parity": [
+        1.000000000000001,
+        -1.0
+      ],
+      "gram_error_max": 4.0967229608668276e-14,
+      "recomputed_residual_per_um": [
+        6.789732029469403e-13,
+        8.5264088152281e-12
+      ],
+      "iterations": 295,
+      "power_outside_central_96um_square": [
+        2.2129184412772514e-14,
+        5.29410485695887e-13
+      ],
+      "fractional_power_above_half_Nyquist": [
+        1.28383975976379e-13,
+        1.3848628573025942e-13
+      ],
+      "solver_seconds": 7.2070548998890445
+    },
+    {
+      "s_um": 9.95,
+      "dx_um": 0.5,
+      "n": 256,
+      "width_actual_um": 128.0,
+      "beta_per_um": [
+        14.420458894055646,
+        14.419614335998832
+      ],
+      "eps_per_um": [
+        0.0042169474801215905,
+        0.0033721671533878854
+      ],
+      "hf_beta_s_per_um2": [
+        -0.00016729780106689013,
+        0.00015120054073328575
+      ],
+      "profile_fd_h_um": 0.001,
+      "profile_fd_beta_s_per_um2": [
+        -0.0001672978003163939,
+        0.0001512005387783469
+      ],
+      "profile_fd_minus_analytic": [
+        7.504962363374945e-13,
+        -1.954938842101475e-12
+      ],
+      "parity": [
+        0.9999999999999998,
+        -1.0000000000000009
+      ],
+      "gram_error_max": 4.796163466380676e-14,
+      "recomputed_residual_per_um": [
+        6.303537592287229e-13,
+        9.200671909632754e-12
+      ],
+      "iterations": 295,
+      "power_outside_central_96um_square": [
+        1.9226771495003435e-14,
+        5.544657470197472e-13
+      ],
+      "fractional_power_above_half_Nyquist": [
+        1.4392856970865965e-13,
+        1.1326926698477603e-13
+      ],
+      "solver_seconds": 7.190876299981028
+    },
+    {
+      "s_um": 10.05,
+      "dx_um": 0.5,
+      "n": 256,
+      "width_actual_um": 128.0,
+      "beta_per_um": [
+        14.42044252005795,
+        14.419629207443345
+      ],
+      "eps_per_um": [
+        0.004200568702807388,
+        0.0033870420838093057
+      ],
+      "hf_beta_s_per_um2": [
+        -0.0001602381836337895,
+        0.000146249346647171
+      ],
+      "profile_fd_h_um": 0.001,
+      "profile_fd_beta_s_per_um2": [
+        -0.0001602381830185672,
+        0.00014624934466647067
+      ],
+      "profile_fd_minus_analytic": [
+        6.152223099454429e-13,
+        -1.9807003259764144e-12
+      ],
+      "parity": [
+        1.0000000000000002,
+        -1.0000000000000016
+      ],
+      "gram_error_max": 3.941291737419306e-14,
+      "recomputed_residual_per_um": [
+        6.639801530151646e-13,
+        8.752754571296063e-12
+      ],
+      "iterations": 295,
+      "power_outside_central_96um_square": [
+        2.1129380244645575e-14,
+        5.373253597714946e-13
+      ],
+      "fractional_power_above_half_Nyquist": [
+        1.341959768642184e-13,
+        1.296489726914176e-13
+      ],
+      "solver_seconds": 7.39553400001023
+    },
+    {
+      "s_um": 10.0,
+      "dx_um": 0.375,
+      "n": 342,
+      "width_actual_um": 128.25,
+      "beta_per_um": [
+        14.420450618815886,
+        14.419621833611071
+      ],
+      "eps_per_um": [
+        0.004208669822470738,
+        0.0033796665211709978
+      ],
+      "hf_beta_s_per_um2": [
+        -0.00016372596960969848,
+        0.00014870919553808045
+      ],
+      "profile_fd_h_um": 0.001,
+      "profile_fd_beta_s_per_um2": [
+        -0.0001637259690792596,
+        0.00014870919342758018
+      ],
+      "profile_fd_minus_analytic": [
+        5.304388655744119e-13,
+        -2.1105002782299126e-12
+      ],
+      "parity": [
+        1.0000000000000004,
+        -1.0000000000000009
+      ],
+      "gram_error_max": 6.961098364399732e-14,
+      "recomputed_residual_per_um": [
+        6.337171340249241e-13,
+        8.824904581326608e-12
+      ],
+      "iterations": 295,
+      "power_outside_central_96um_square": [
+        2.1120422470687382e-14,
+        5.688733952389984e-13
+      ],
+      "fractional_power_above_half_Nyquist": [
+        5.7052520891334e-19,
+        6.406520666215972e-19
+      ],
+      "solver_seconds": 15.35111920000054
+    }
+  ],
+  "checks": [
+    {
+      "h_um": 0.1,
+      "fd_beta_s_per_um2": [
+        -0.00016378200305311452,
+        0.00014873019154038047
+      ],
+      "fd_minus_hf": [
+        -5.6033443207473364e-08,
+        2.0996003780932504e-08
+      ],
+      "max_error": 5.6033443207473364e-08,
+      "beta_ss_from_hf_per_um3": [
+        7.061684455839356e-05,
+        -4.9511667705370914e-05
+      ],
+      "beta_ss_from_beta_per_um3": [
+        7.060306437267626e-05,
+        -4.951184990886758e-05
+      ],
+      "modal_tangent_N_per_m2_W": [
+        0.023805727700821348,
+        -0.016690936656522038
+      ],
+      "balanced_tangent_N_per_m2_W": 0.0025841867941552685,
+      "balanced_tangent_from_beta_N_per_m2_W": 0.0025819435180607446
+    },
+    {
+      "h_um": 0.05,
+      "fd_beta_s_per_um2": [
+        -0.00016373997695495746,
+        0.00014871444513175902
+      ],
+      "fd_minus_hf": [
+        -1.4007345050406992e-08,
+        5.249595159479347e-09
+      ],
+      "max_error": 1.4007345050406992e-08,
+      "beta_ss_from_hf_per_um3": [
+        7.05961743310062e-05,
+        -4.9511940861147476e-05
+      ],
+      "beta_ss_from_beta_per_um3": [
+        7.059272917331326e-05,
+        -4.951198633307285e-05
+      ],
+      "modal_tangent_N_per_m2_W": [
+        0.023798759536104067,
+        -0.016691028740387828
+      ],
+      "balanced_tangent_N_per_m2_W": 0.0025808219146315494,
+      "balanced_tangent_from_beta_N_per_m2_W": 0.00258026109170206
+    }
+  ],
+  "omega_rad_s": 2966380420958824.0,
+  "force_N_per_m_W": [
+    -5.519385458887882e-08,
+    5.0131532182245576e-08
+  ],
+  "even_power_fraction": 0.4759681755660967,
+  "balanced_force_N_per_m_W": -3.308722450212111e-24,
+  "classification": "unstable",
+  "virtual_work_max_error": 1.6543612251060553e-24,
+  "mesh_beta_max_difference": 0.0,
+  "mesh_hf_max_difference": 1.4809117473979505e-15,
+  "fd_error_reduction": 4.000290062522968,
+  "comparison_archived": {
+    "force_difference": [
+      -1.3234889800848443e-23,
+      0.0
+    ],
+    "tangent_difference": [
+      4.90059381963448e-17,
+      -9.063930161978817e-17
+    ],
+    "central_beta_difference": [
+      0.0,
+      0.0
+    ]
+  },
+  "wall_seconds": 54.18454919999931,
+  "executed_script_sha256_before_packaging": "4afbf5c2dd01f6971caf15e9aff3bfe5534b3c50ba4e90404e54e819f84289af",
+  "script_sha256": "4fdf2eb5bb7fcc7a363225e8ea544ea4449f7b794427d7297d2923856c1a2994",
+  "packaging_note": "After execution only reference JSON loading and executable path metadata were changed to portable relative data; numerical code unchanged. No second solve claimed."
+}

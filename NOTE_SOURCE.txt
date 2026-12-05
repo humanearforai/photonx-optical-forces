@@ -1,0 +1,99 @@
+Forces optiques et compatibilité mécanique dans un modèle scalaire Photon X
+Calcul reproductible et limites
+François McCluskey
+5 décembre 2026 · version 1.0.0 · DOI 10.5281/zenodo.24873943
+
+RÉSUMÉ
+Cette note relie un profil d'indice archivé à ses modes guidés, à leurs dérivées géométriques et à une force de séparation conditionnelle. Pour deux profils gaussiens identiques distants de 10 µm à une longueur d'onde de 0,635 µm, les coefficients calculés sont −5,5194 × 10⁻⁸ et +5,0132 × 10⁻⁸ N/(m·W), respectivement pour les modes scalaire pair et impair. Une combinaison de puissances équilibre la force en ce point, mais sa pente est positive : cet équilibre relatif est localement instable lorsque la fréquence et les puissances modales sont maintenues fixes.
+
+Les forces optiques attractives et répulsives entre guides ne sont pas nouvelles [1,2]. L'objet de cette note est un calcul traçable pour le profil Photon X R2b, avec dérivées contrôlées, cinématique partagée et limites explicites. Il ne s'agit ni d'une mesure, ni d'un calcul Maxwell vectoriel complet, ni d'une démonstration de stabilité d'un système fermé mobile. L'exemple collectif de l'annexe est une construction temporelle distincte. Aucune nouvelle force fondamentale, propulsion nette ou loi gravitationnelle n'est revendiquée.
+
+1. MODÈLE ET PROVENANCE
+Le calcul réemploie les fichiers optics_core.py et coupler_r2.py du lot R2b du 27 novembre 2026. Leur empreinte et une copie sont incluses dans le dossier reproductible. Les calculs antérieurs de six guides et cinq coupleurs n'étaient pas un résonateur temporel global à six modes ; la présente étude ne les réinterprète pas comme tel.
+
+Les coordonnées x et y sont transverses, z est la direction de propagation. Les centres sont (0,−s/2) et (0,+s/2). La séparation centre à centre s n'est pas une longueur longitudinale de canal. Le diamètre d=6 µm est le diamètre à 1/e du contraste d'indice gaussien, non un diamètre de tube creux. La superposition des contrastes est une hypothèse de modèle et non une loi de fabrication mesurée.
+
+n(x,y;s) = n₀ + Δn {exp[−4(x²+(y+s/2)²)/d²] + exp[−4(x²+(y−s/2)²)/d²]}.
+
+Les entrées sont λ=0,635 µm, Δn=0,0015 et n₀=1,456954328108309. Le code calcule n₀ avec les coefficients de Sellmeier de la silice qui y sont archivés [3]. Aucun indice ou écartement n'est ajusté pour atteindre une force cible. Les matériaux, contraintes de fabrication, pertes et supports mécaniques réels ne sont pas validés ici.
+
+2. OPÉRATEUR ET DÉRIVÉES
+Avec k₀=2π/λ et β₀=k₀n₀, l'opérateur transverse scalaire est A=∇⊥²/(2β₀)+k₀²(n²−n₀²)/(2β₀). Il est discrétisé spectralement sur une boîte périodique. Les modes vérifient Aψⱼ=εⱼψⱼ et βⱼ=(β₀²+2β₀εⱼ)¹ᐟ². La normalisation numérique est ∫|ψⱼ|² dxdy=1 ; elle ne fixe pas une puissance physique injectée en watts.
+
+À fréquence fixée et pour un mode isolé normalisé, la relation de Hellmann–Feynman donne ε′ⱼ=〈ψⱼ, Aₛψⱼ〉, puis β′ⱼ=(β₀/βⱼ)ε′ⱼ. Ici Aₛ=k₀²n nₛ/β₀. Si e₋ et e₊ désignent les gaussiennes centrées en −s/2 et +s/2, nₛ=(4Δn/d²)[−(y+s/2)e₋+(y−s/2)e₊]. Le facteur β₀/βⱼ est conservé.
+
+Les deux dérivées sont nécessaires. En posant β̄=(βe+βo)/2 et κ=(βe−βo)/2, β̄′ n'est pas nul. Garder uniquement κ′ supprimerait une contribution commune à la force. Les modes ont des parités opposées et Aₛ est pair sous y→−y : 〈ψe,Aₛψo〉=0 pour cette coordonnée de séparation. Cette règle ne s'étend pas sans calcul à une autre coordonnée ou à des guides différents.
+
+Le solveur utilise une propagation en temps imaginaire, une projection de Rayleigh–Ritz et un raffinement préconditionné du résidu de l'opérateur spectral non scindé. Les résidus, les parités et les différences finies sont conservés avec les sorties. La boîte est périodique, pas un domaine ouvert muni de conditions radiatives.
+
+3. FORCE ET CONTRAINTES TENUES FIXES
+Pour un mode adiabatique fermé, d'action J=U/ω fixée et de constante longitudinale β conservée, F=−J(∂ω/∂s)|β. La dérivation modale et la comparaison au tenseur de Maxwell dans une autre géométrie sont données par Povinelli et al. [1]. Ici, la relation de dispersion donne (∂ω/∂s)|β=−vg(∂β/∂s)|ω. Avec P=vg U/L pour un guide uniforme sans pertes, on obtient F/L=(P/ω)(∂β/∂s)|ω.
+
+Cette conversion est appliquée conditionnellement à la dispersion scalaire calculée. Elle n'est pas une seconde validation par les champs vectoriels ou le tenseur de Maxwell. P désigne la puissance du supermode complet, non la puissance de chacun des deux guides. Des modes de même puissance peuvent avoir des énergies stockées différentes si leurs vitesses de groupe diffèrent.
+
+Une dérivée β′ en µm⁻² est multipliée par 10¹² avant division par ω=2πc/λ, avec c=299792458 m/s. Le résultat est en N/(m·W). Pour une tangente β″ en µm⁻³, le facteur est 10¹⁸. Les signes sont définis par F>0 lorsque s augmente.
+
+Le contrôle d'équilibre ci-dessous maintient ω, Pe et Po fixes pendant la perturbation mécanique. Il suppose donc un protocole alimenté et contrôlé. Il ne décrit pas un système isolé à actions fixes. Une énergie effective −L(Peβe+Poβo)/ω reproduit cette force à une coordonnée ; ce potentiel effectif n'est pas l'énergie électromagnétique stockée.
+
+4. CINÉMATIQUE ET ÉQUILIBRE LOCAL
+La construction mécanique minimale ajoute deux corps portant les régions guidantes, dont les axes restent parallèles : r₁(z)=(0,Y₁,z), r₂(z)=(0,Y₂,z), sur une longueur L. Les translations Y₁ et Y₂ donnent s=Y₂−Y₁ et un jacobien C=(−1,1). Les forces généralisées de séparation sont (Q₁,Q₂)=L(−f,f), où f=(Peβe′+Poβo′)/ω. Le travail virtuel vaut Q₁δY₁+Q₂δY₂=Lfδs et la somme des forces de cette interaction est nulle.
+
+Les rotations, la longueur et l'orientation sont contraintes dans ce témoin. Leurs réactions, les efforts d'entrée et de sortie et l'élasticité du substrat doivent être ajoutés pour un appareil complet. Ne pas ajouter de ressort dans ce calcul ne signifie pas que des guides réels n'ont pas d'élasticité. Déplacer des profils écrits dans un substrat comme deux corps indépendants reste une hypothèse mécanique, distincte du calcul optique.
+
+Avec deux masses identiques m, l'inertie relative est m/2. Une force purement attractive ou répulsive non nulle n'est pas un équilibre. Pour tester un équilibre à s₀=10 µm, on choisit Pe=αPtot, Po=(1−α)Ptot avec α=0,475968175566. Après cette préparation, α est gardé fixe. La pente f′/Ptot est +0,0025841868 pour h=0,1 µm et +0,0025808219 N/(m²·W) pour h=0,05 µm. Ainsi (m/2)δs̈=LPtot(f′/Ptot)δs : la perturbation s'amplifie. Le verdict est INSTABLE dans ce protocole, sans taux physique annoncé en l'absence de m, L et Ptot mesurés.
+
+5. CONTRÔLES NUMÉRIQUES ET RÉPLICATION
+Le lot original résout six problèmes : s=10 µm au pas transverse 0,5 µm ; s=10±0,1 et 10±0,05 µm au même pas ; puis s=10 µm au pas 0,375 µm. La largeur demandée est 128 µm. Le code arrondit le nombre de points à un entier pair : la largeur réelle du dernier cas est 128,25 µm. Il faut donc parler d'un contrôle conjoint de maillage et d'arrondi de boîte, non d'un raffinement strict à domaine fixe.
+
+Les différences centrées de β sont comparées aux dérivées de Hellmann–Feynman. Les écarts maximaux passent de 5,6033×10⁻⁸ à 1,4007×10⁻⁸ µm⁻² quand h est divisé par deux, conformément à une erreur locale d'ordre deux. Tous les résidus de modes sont inférieurs à 10⁻¹¹ µm⁻¹. L'écart de dérivée entre les deux maillages est d'environ 1,5×10⁻¹⁵ µm⁻² ; cette proximité numérique pour un profil lisse et un solveur spectral n'est ni une borne rigoureuse d'erreur, ni une précision physique.
+
+La réexécution par un second agent avec le même solveur et les mêmes hypothèses a effectué six résolutions neuves en 54,18 s sous Python 3.12.14 et NumPy 2.3.5, avec des copies identifiées des sources. Aucun mode archivé n'a été chargé pour les nouvelles résolutions. L'écart aux coefficients de force antérieurs est au plus 1,33×10⁻²³ N/(m·W). Les tangentes reproduites diffèrent de moins de 10⁻¹⁶ N/(m²·W). Le résidu FFT recalculé maximal vaut 9,422×10⁻¹² µm⁻¹. Une différence finie distincte du profil, à h=0,001 µm et modes gelés, confirme sa dérivée projetée à 2,12×10⁻¹² µm⁻² près. Ce travail n'est ni une réimplémentation indépendante du solveur, ni une validation par Maxwell vectoriel, ni une reproduction expérimentale.
+
+La réplication explique aussi l'accord très fin entre maillages : au pas 0,5 µm, la fraction de norme au-delà de la moitié de Nyquist est inférieure à 1,4×10⁻¹³ et la norme hors du carré central de côté 96 µm est inférieure à 5,5×10⁻¹³. Cela est compatible avec des modes lisses et localisés, sans constituer une borne générale d'erreur. Le contrôle de tangente reste au pas transverse 0,5 µm ; le pas 0,375 µm contrôle seulement les modes centraux et leur première dérivée. La variation des tangentes entre h=0,1 et 0,05 µm est d'environ 0,1304 %. Une seconde différence des β donne également une pente positive, avec une cancellation numérique plus sensible.
+
+Deux pas ne constituent pas une campagne de convergence exhaustive. La tangente est contrôlée à un seul pas transverse, sans variation indépendante de la largeur de domaine. La dispersion du contraste Δn(ω), la polarisation, le domaine ouvert et le rayonnement ne sont pas traités. Les erreurs liées au matériau réel, aux extrémités, aux supports et à la préparation optique restent séparées des erreurs numériques internes mesurées.
+
+6. SIGNAL ET GUIDES MOBILES
+Un modèle temporel fermé doit écrire une même énergie pour le signal et les coordonnées mécaniques, par exemple H=ΣPᵢ²/(2mᵢ)+a†Ω(q)a, avec Ω hermitienne en s⁻¹, |a|² en J·s et iȧ=Ω(q)a. Les forces sont −a†(∂qΩ)a. Cette construction conserve H et a†a lorsqu'elle ne dépend pas explicitement du temps. Elle ne crée pas d'excitation à partir de a=0.
+
+Ω n'est pas le générateur spatial A ou β du solveur R2b. Des conditions longitudinales et une dispersion en fréquence sont nécessaires pour la dériver. Une longueur de battement de deux constantes β à même ω n'est pas, à elle seule, une horloge temporelle.
+
+Dans la paire temporelle conditionnelle Ω=ω̄(s)I+g(s)σx, les vecteurs propres sont fixes et les actions J₊, J₋ sont constantes même si s bouge. La force vaut −(J₊+J₋)ω̄′−(J₊−J₋)g′. Un lancement sur un seul guide peut faire battre les intensités sans terme de force lié à g′. Le critère de stabilité fermé porte sur les dérivées de l'énergie à actions fixées ; il n'est pas déterminé par la pente mesurée à puissances maintenues.
+
+ANNEXE A. EXEMPLE COLLECTIF CONDITIONNEL
+Trois guides mobiles partagent réellement un guide central. On choisit, sans l'attribuer à R2b, Ω=ω₀I+g(q₁)A₁₂+g(q₂)A₂₃, q₁=Y₂−Y₁, q₂=Y₃−Y₂, q±=(q₁±q₂)/√2. Aᵢⱼ couple les indices i et j. Au point q₁=q₂, les modes globaux sont v₊=(1,√2,1)/2, v₀=(1,0,−1)/√2 et v₋=(1,−√2,1)/2. Les fréquences sont ω₀+√2g, ω₀ et ω₀−√2g, supposées positives.
+
+Pour a(0)=√(N/2)(v₊+v₀) et une géométrie gelée, Q₋(t)=−Ng′cos(√2gt)/√2 tandis que Q₊=−Ng′/2. La composante non oscillante empêche d'inférer un état centré durable du seul cosinus. Les forces sur les trois corps sont (−f₁,f₁−f₂,f₂), de somme nulle. Pour trois masses égales, les masses réduites sont μ₊=m et μ₋=m/3. L'énergie initiale est N(ω₀+g/√2).
+
+Les facteurs se vérifient par algèbre matricielle. Quand les gaps bougent, la formule cosinus gelée n'est plus une trajectoire exacte. Cette annexe montre seulement qu'une dérivée mécanique non diagonale entre modes de fréquences différentes peut activer un battement interne. Elle ne fournit ni la matrice temporelle Photon X réelle, ni une simulation de stabilité, ni une propulsion nette.
+
+Ce témoin choisit ω₀ constant et les seuls couplages entre voisins. Ces omissions ne sont pas dérivées de R2b, où β̄′ représente environ 4,8 % de κ′ au point testé. Si Ω reste positive, l'énergie cinétique mécanique est bornée par l'énergie totale initiale ; l'amplitude gelée ne peut donc être prolongée comme un moteur perpétuel. Une base propre dépendant des coordonnées introduit des termes de connexion dans les équations transformées : on ne peut pas ignorer sa dérivée en faisant évoluer les modes. Ici, les équations fermées sont définies dans la base fixe des trois guides.
+
+Des efforts optiques collectifs et intermodaux existent déjà dans la littérature. Fernandes et al. [4] traitent un battement spatial à même fréquence et différentes constantes de propagation, avec force sur le centre de masse et transport de quantité de mouvement électromagnétique ; cela ne contredit pas la nullité du terme croisé pour notre seule coordonnée de séparation. Favuzzi et al. [5] étudient trois guides dont le central est mobile et un contrôle par modes optiques. Grudinin et al. [6] mettent en jeu un couplage intermodal temporel et un mode mécanique dans des microcavités alimentées et dissipatives. Le présent exemple fermé à trois guides n'est pas identifié à ces dispositifs. La recherche ciblée ne permet aucune revendication de priorité de sa formule ni du principe d'effort par battement.
+
+7. PORTÉE ET SUITE MINIMALE
+Le résultat établi est une force conjuguée conditionnelle et une cinématique qui respecte le travail virtuel pour une paire, avec un test local d'équilibre alimenté instable. Le signe pair/impair obtenu ici n'est pas une règle universelle : il dépend du profil, de la famille de modes et de l'écartement. La polarisation vectorielle n'est pas représentée par la seule parité scalaire.
+
+Avant de conclure sur un système fermé mobile, il faut définir les conditions longitudinales, calculer les fréquences temporelles et leurs dérivées, préciser les actions ou la source, et donner la mécanique effective des guides. Un contrôle vectoriel comparant les forces au tenseur de Maxwell serait distinct de la réplication scalaire présente. Les propriétés d'un réseau tridimensionnel, son isotropie, une source durable et une normalisation gravitationnelle ne découlent pas de cette note.
+
+Pour le projet CHU, cet exemple apporte un candidat local explicite : un changement de géométrie modifie des modes et charge une coordonnée mécanique compatible. Il ne remplace encore aucun terme de son action. Le prochain test de raccord, unique et borné, serait de fixer une condition longitudinale physique et une coordonnée mobile, puis de dériver la dispersion temporelle ωj(s) et la force à actions fixées de cette même cellule. Il faudrait alors comparer son énergie et son inertie, sous un changement de variables défini, à celles du secteur LC visé. Une simple ressemblance de fréquence ne suffit pas ; sans ce raccord, ni le champ CHU ni une observation gravitationnelle ne sont expliqués par la force calculée ici.
+
+8. REPRODUCTION ET TRANSPARENCE
+Le dossier contient les sources optiques identifiées, un protocole de réplication, le script exécutable, ses sorties structurées, les figures et leur génération. Dans une copie du dossier replication, la commande « python reproduce.py » relance le lot avec Python 3 et NumPy. Les résultats sont remplacés dans cette copie ; le rapport décrit l'exécution livrée. La génération de la note utilise en plus ReportLab et Pillow, avec des polices précisées dans build_note.py. Le manifeste donne pour chaque fichier son chemin relatif, sa taille et son SHA-256. L'empreinte de l'archive est fournie séparément afin d'éviter une dépendance circulaire. Ces empreintes contrôlent les octets ; elles n'établissent ni nouveauté scientifique, ni priorité juridique.
+
+L'auteur est François McCluskey, sans affiliation ajoutée. La préparation du code, les contrôles, la rédaction et la mise en forme ont reçu une assistance IA par Codex ; la réexécution séparée a été effectuée par un second agent. Claude a lu la version de relecture v1, le rapport, le protocole, le README, reproduce.py et results.json, puis recoupé l'arithmétique à la main. Il n'a exécuté aucun script, ni ouvert les NPZ, les figures ou le manifeste de ce lot. Le fichier de relecture portait le SHA-256 2042ac2f64ab883d708b55e73b8176aa5c988690c219c4c15988ddf0e6cca454. La présente note intègre ses précisions sur l'indépendance limitée, les contraintes et les contrôles de maillage. La relecture IA ne remplace pas une évaluation externe par des pairs.
+
+Une formulation antérieure qualifiant à tort le mélange de stabilisant a été corrigée avant cette note. Le test de signe n'est plus imposé par une assertion orientée vers un résultat : la classification suit la pente calculée. Les archives antérieures sont conservées ; la correction et ses raisons restent traçables.
+
+RÉFÉRENCES
+[1] M. L. Povinelli et al., Evanescent-wave bonding between optical waveguides, Optics Letters 30, 3042–3044 (2005). DOI 10.1364/OL.30.003042. https://arxiv.org/abs/physics/0509073
+[2] M. Li, W. H. P. Pernice et H. X. Tang, Tunable bipolar optical interactions between guided lightwaves (2009). DOI 10.1038/nphoton.2009.116. https://arxiv.org/abs/0903.5117
+[3] I. H. Malitson, Interspecimen comparison of the refractive index of fused silica, Journal of the Optical Society of America 55, 1205–1209 (1965). DOI 10.1364/JOSA.55.001205. Les coefficients utilisés sont également explicités dans optics_core.py ; aucun ajustement nouveau n'est fait ici.
+[4] T. F. D. Fernandes et al., Center of mass acceleration in coupled nanowaveguides due to transverse optical beating force, Journal of Lightwave Technology (2018). DOI 10.1109/JLT.2017.2784856. https://arxiv.org/abs/1706.04051
+[5] P. A. Favuzzi et al., In plane manipulation of a dielectric nanobeam with gradient optical forces, Optics Express 21, 29129–29139 (2013). DOI 10.1364/OE.21.029129. Comparaison limitée à la géométrie et aux conclusions du résumé original consulté.
+[6] I. S. Grudinin, H. Lee, O. Painter et K. J. Vahala, Phonon Laser Action in a Tunable Two-Level System, Physical Review Letters 104, 083901 (2010). DOI 10.1103/PhysRevLett.104.083901. https://authors.library.caltech.edu/records/1sj8q-xv496 ; prépublication https://arxiv.org/abs/0907.5212.
+
+LICENCES ET IDENTIFIANTS
+© 2026 François McCluskey. Note, figures et données originales : Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/ . Code original : MIT, voir LICENSE-MIT.txt. Les composants tiers restent sous leurs licences respectives et ne sont pas redistribués dans ce dossier. Les références scientifiques citées ne sont pas relicenciées.
+
+Note indépendante, distincte des publications gravitationnelles antérieures. DOI : 10.5281/zenodo.24873943. Sources : https://github.com/humanearforai/photonx-optical-forces . L'identifiant et les licences ne constituent pas une validation scientifique.

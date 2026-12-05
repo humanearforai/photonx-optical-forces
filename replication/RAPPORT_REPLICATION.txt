@@ -1,0 +1,158 @@
+REPLICATION BORNEE DU CALCUL SCALAIRE PHOTON X
+Annexe technique — 5 decembre2026
+
+RESULTAT ET INDEPENDANCE
+Six resolutions de modes ont ete reellement reexecutees, avec copies intactes
+du solveur R2b, en54.18455s. Le nouveau script reproduce.py reconstruit les
+derivees et les controles. Ce travail est une replication par un agent de
+verification distinct, pas une reimplementation independante du solveur, pas
+une repetition experimentale et pas une nouvelle methode de resolution.
+Les seuls calculs distincts sont l'expression de derivee du profil, le residu
+FFT recalcule, les differences finies, le contre-calcul de tangente et le
+travail virtuel. Ils partagent encore le meme modele scalaire et ses modes.
+
+La force paire est attractive et la force impaire repulsive au point teste.
+Le melange qui annule la force a puissances modales maintenues est INSTABLE.
+Ce classement vient du signe calcule de la tangente, sans valeur de signe
+imposee dans le code. Il ne classe pas un systeme mobile ferme a actions fixes.
+
+1. MODELE ET SOURCE EXACTE
+Sources Python originales copiees sans modification :
+revision-R2b-phases-2026-11-27/optics_core.py et coupler_r2.py;
+chu-cartouche-mecanique-r04-2026-12-05/controle_evanescent.py et
+controle_compatibilite.py. Ces chemins sont relatifs au dossier de recherche.
+Les resultats historiques servent uniquement a la comparaison APRES solves;
+aucun mode ni beta archive n'est charge pour les nouveaux solves.
+
+Deux profils d'indice gaussiens additifs, centres(0,-s/2),(0,s/2).
+n=n0+delta_n sum exp[-4(x^2+(y-yc)^2)/D^2].
+D=6um est le diametre1/e du CONTRASTE D'INDICE, pas une paroi cylindrique.
+s=10um est la distance ENTRE AXES, pas un ecart de surfaces a bord net.
+delta_n=.0015 ; lambda=.635um ; n0=Sellmeier silice du code archive.
+La superposition additive des contrastes est une hypothese materielle.
+
+Operateur transverse A=Delta_perp/(2beta0)+V,
+V=k0^2(n^2-n0^2)/(2beta0), beta0=k0*n0, k0=2pi/lambda.
+A psi=epsilon psi, integral|psi|^2 dxdy=1,
+beta=sqrt(beta0^2+2beta0 epsilon).
+Le solveur utilise FFT periodiques, temps imaginaire puis Ritz avec residu
+sur l'operateur non scinde. La correction finale retire le biais de splitting
+au niveau de tolerance atteint; elle ne retire pas les erreurs de modele.
+
+2. DERIVEES ET UNITES
+Pour chaque centre yc(s), derivee du gaussien:
+dn/ds=sum delta_n exp[-4r^2/D^2] (8/D^2)(y-yc)dyc/ds,
+dyc/ds=+-1/2. Ainsi V_s=k0^2*n*n_s/beta0.
+Hellmann-Feynman: epsilon_s=<psi,V_s psi>, beta_s=(beta0/beta)epsilon_s.
+beta0 est constant lorsque frequence et indice de fond sont tenus fixes.
+Les deux beta_s sont conserves; la seule derivee de leur ecart ne suffit pas.
+
+Identite de conversion conditionnelle pour un mode sans pertes:
+F_s=-(U/omega)(partial omega/partial s)_beta,
+P=v_g U/L, (partial beta/partial s)_omega=-(partial omega/partial s)_beta/v_g,
+donc F_s/(L P)=beta_s/omega, omega=2pi*c/lambda.
+La normalisation scalaire des modes a1 sert au calcul spectral. L'identification
+avec une puissance optique physique emploie cette relation modale; elle n'est
+pas une verification par tenseur vectoriel de Maxwell.
+Conversion um^-2 -> m^-2:1e12 ; um^-3 -> m^-3:1e18.
+omega=2.966380420958824e15 rad/s. Force/L/P en N/(m W),
+tangente d(force/L/P)/ds en N/(m^2 W).
+
+3. MESURES REPRODUITES
+Modes dans l'ordre pair, impair, a s10um:
+beta[um^-1] : 14.420450618815886 ; 14.419621833611071.
+HF beta_s[um^-2], dx.375 :
+ -1.6372596960969848e-4 ; +1.4870919553808045e-4.
+F/(L P)[N/(m W)] :
+ -5.519385458887882e-8 ; +5.0131532182245576e-8.
+Ecart de force aux archives : -1.32349e-23 ; 0 N/(m W).
+Les parites sont +1 et -1 a l'arrondi. Erreur de Gram maximale sur ce lot
+inferieure7.0e-14. Residus FFT recalcules max sur six solves:9.422e-12 um^-1,
+sous la tolerance demandee1e-11 um^-1. Ces residus ne sont pas a eux seuls
+des bornes sur l'erreur physique ni des bornes de derivees d'eigenvecteurs.
+
+Differences centrees de beta a dx.5 :
+h[um]   FD paire[um^-2]        FD impaire[um^-2]       max|FD-HF|[um^-2]
+.1     -1.637820030531145e-4  +1.487301915403805e-4    5.603344320747e-8
+.05    -1.637399769549575e-4  +1.487144451317590e-4    1.400734505041e-8
+Rapport des erreurs:4.0002900625, coherent avec erreur centree d'ordre2.
+Pas extrapole en validation a tous ecartements. Au pas.05, erreur relative
+sur derivee paire environ8.56e-5, soit.00856 pour cent.
+FD distincte de V a h=.001um, modes geles: ecart maximal des derivees
+projetées a l'analytique2.111e-12 um^-2 sur ce lot. Ce controle confirme
+la derivee du profil, pas un second solveur modal.
+
+4. POURQUOI L'ACCORD ENTRE GRILLES EST SI FIN
+dx.5:256x256, largeur128um; dx.375:342x342, largeur128.25um.
+Les beta centraux arrondis double sont identiques; les epsilon different
+d'environ1.7e-16 um^-1. Ecart maximal HF:1.4809117474e-15 um^-2.
+Ce ne sont pas des donnees cachees: chaque appel pair_modes resout a nouveau
+depuis les deux gaussiennes initiales; les tailles des tableaux different.
+Le profil est lisse et l'operateur utilise un Laplacien spectral, pas un
+stencil de differences finies d'ordre2. Une erreur O(dx^2) n'est donc pas
+attendue; une resolution spectrale deja suffisante peut donner cet accord.
+
+Diagnostics directs au centre:
+fraction de norme au-dela de la moitie de Nyquist, dx.5:
+1.3943e-13 et1.2117e-13; dx.375:5.7053e-19 et6.4065e-19.
+Puissance hors carre central de cote96um, dx.5:
+2.0162e-14 et5.4567e-13; dx.375:2.1120e-14 et5.6887e-13.
+Ces observations sont compatibles avec des modes lisses et localises et
+expliquent pourquoi ces deux resolutions changent tres peu le resultat.
+Elles ne sont pas une preuve quantitative de toutes les erreurs de troncature.
+Le solveur, ses seeds, sa precision et le profil restent communs aux deux
+calculs. Les queues spectrales ne sont pas directement des erreurs en beta.
+La largeur change aussi de.25um: ce n'est pas un raffinement a domaine
+exactement constant. Pas de controle independant de largeur dans ce lot.
+Pas de seconde derivee HF sur maillage fin: le controle de tangente ci-dessous
+utilise uniquement dx.5; la verification fine porte sur les modes centraux
+et leur premiere derivee. Aucune convergence mecanique universelle affirmee.
+
+5. EQUILIBRE ET TRAVAIL VIRTUEL
+Coordonnee chargee s=Y2-Y1, orientations maintenues; C=(-1,1).
+Forces sur guides (-f,f), somme nulle et travail Q.dY=f.ds.
+Erreur max du controle de travail virtuel:ordre1e-24 dans les nombres testes.
+Cela verifie la coordonnee de paire, pas la compatibilite d'un reseau3D entier.
+
+Fraction de puissance paire alpha=0.4759681755660967,
+fraction impaire1-alpha=0.5240318244339033. Alpha est calcule a s10um puis
+tenu constant pour le test de stabilite, pas reequilibre a chaque separation.
+La force du melange est nulle a l'arrondi. Tangente par FD des HF:
+h=.1um : +0.0025841867941552685 N/(m^2 W)
+h=.05um: +0.0025808219146315494 N/(m^2 W).
+Ecart entre pas3.3648795e-6, environ.1304 pour cent du resultat fin.
+Ecart aux tangentes archivees: +4.90e-17 et-9.06e-17 N/(m^2 W).
+
+Contre-calcul par (beta(s+h)-2beta(s)+beta(s-h))/h^2, avec memes poids:
+h=.1um : +0.0025819435180607446 N/(m^2 W)
+h=.05um: +0.00258026109170206 N/(m^2 W).
+Cette variante souffre davantage de cancellation, mais confirme le signe;
+elle partage les memes valeurs propres et n'est pas une verification externe.
+Ses differences avec FD des HF diminuent d'environ4 lorsque h est divise par2.
+
+Avec une inertie relative positive et sans autre force, une pente positive
+donne mu delta_s_tt=(L P_total) F'_norm delta_s: croissance, pas rappel.
+Le classement INSTABLE est local et conditionnel aux puissances et frequence
+maintenues. Les deux modes purs ont une force non nulle a s10um. Aucun
+equilibre libre stable, elasticite reelle, amortissement ou source durable
+n'est demontre. Le protocole ferme a actions fixes doit etre derive separement.
+
+6. REPRODUCTIBILITE, INTEGRITE ET LIMITES
+Python3.12.14, NumPy2.3.5, Windows11. README donne la commande portable.
+results.json conserve sorties completes et versions sans chemin personnel.
+Les modes centraux sont livres en NPZ. source_integrity.json et
+MANIFEST_SHA256.json donnent les empreintes et tailles. Les originaux sont
+restes intacts; les JSON historiques ne sont livres qu'en extrait numerique
+car ils contenaient des chemins utilisateur absolus. Leurs hashes originaux
+restent consultables dans sources/reference_results.json.
+Apres calcul: adaptation des chemins de reference et des metadonnees seulement,
+sans changement du calcul numerique. Le hash du script execute avant cette
+mise en paquet et celui du script portable final sont distingues dans JSON.
+
+Ce lot confirme un calcul scalaire local et sa correction de stabilite.
+Il ne valide ni polarisation EM, tenseur de Maxwell, contraintes elastiques,
+effets thermiques, pertes, geometrie de jonction, experience materielle,
+frequences temporelles du reseau, excitation entretenue, gravite ou nouveaute.
+Les forces optiques ne sont pas presentees comme une force nouvelle.
+Une replication avec un autre solveur/vectoriel reste une verification future,
+non realisee ici. Aucune UI, publication ni export reseau effectue pour ce lot.

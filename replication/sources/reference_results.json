@@ -1,0 +1,19 @@
+{
+  "description": "Numeric reference excerpt only; full original JSON files are not distributed because they include local absolute paths.",
+  "original_sha256": {
+    "resultats_evanescents.json": "854c57f3df7656a5f895328ea2a57b8461017045977d2174eb2e75ccbf14287b",
+    "resultats_compatibilite.json": "174942311e05931c35e180d78dc669179307ff7c54ffe4d37ee2c5f85b26bc26"
+  },
+  "force_per_length_per_power_N_per_m_W": [
+    -5.519385458887881e-08,
+    5.0131532182245576e-08
+  ],
+  "central_beta_per_um": [
+    14.420450618815886,
+    14.419621833611071
+  ],
+  "balanced_tangent_per_LP_N_per_m2W": [
+    0.0025841867941552195,
+    0.00258082191463164
+  ]
+}
