@@ -1,0 +1,10 @@
+Copyright 2026 François McCluskey.
+
+NOTE.txt, NOTE.pdf, README.md, RESULTATS.json et figure_homogeneite.svg :
+Creative Commons Attribution 4.0 International (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+Code original verification.py, build_pdf.py et pack.py : MIT, voir LICENSE-MIT.txt.
+Les dépendances conservent leurs propres licences ; elles ne sont pas embarquées.
+Les articles cités ne sont pas redistribués ni relicenciés.

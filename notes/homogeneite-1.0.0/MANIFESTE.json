@@ -1,0 +1,57 @@
+[
+  {
+    "path": "NOTE.txt",
+    "size": 10241,
+    "sha256": "da1d8be0079b7bacb0aa1f7f7ef34f8cdd4e4771197b1445a9cc246ea3b60a96"
+  },
+  {
+    "path": "NOTE.pdf",
+    "size": 54989,
+    "sha256": "f4f336656ab4d9e1018ac23cc98f2967acffdb989650db8b341454263a3d2cfb"
+  },
+  {
+    "path": "README.md",
+    "size": 1958,
+    "sha256": "1c7bdf6dd600639b67d2bbc2c3b39c4e9c6ca5a80963e080ca9c69bbb629afdb"
+  },
+  {
+    "path": "verification.py",
+    "size": 3661,
+    "sha256": "0fc9f44dfd3401418ecfe7ddd92b0e42e8f74880e2687cbcd7da0fb61476c29c"
+  },
+  {
+    "path": "RESULTATS.json",
+    "size": 3146,
+    "sha256": "b6141b61a2d9847aaf8751f9fa0e80ac030c30385679195a9071857eab7e6f06"
+  },
+  {
+    "path": "figure_homogeneite.svg",
+    "size": 5384,
+    "sha256": "109f2c69cc81c8f097095e17441bc2f775d495cd42553605205f54d6b8a76213"
+  },
+  {
+    "path": "requirements.txt",
+    "size": 13,
+    "sha256": "7bd6b8946940b79948c548c8048e545684b91c8edc9444d8dfc0c8f76a97c0a7"
+  },
+  {
+    "path": "build_pdf.py",
+    "size": 3354,
+    "sha256": "d4108c1ae340de2544c6b0ddcc17922c9b3c8386101b1259377f2d8a30a289f2"
+  },
+  {
+    "path": "pack.py",
+    "size": 1207,
+    "sha256": "e4bb07611c5e8da4acb3f0afb6d1cde73f939b0767c3400225567a40e9a7cda9"
+  },
+  {
+    "path": "LICENSES.txt",
+    "size": 502,
+    "sha256": "8c6baa636d286047a3715df156483ce58e014b8756c369e2d65d41da6c67efbf"
+  },
+  {
+    "path": "LICENSE-MIT.txt",
+    "size": 1097,
+    "sha256": "0e7bc58b70593b4f1193da1ff059e54c0f2be2c54c5d12c8d868928a878caf4b"
+  }
+]

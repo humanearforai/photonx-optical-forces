@@ -1,0 +1,72 @@
+Obstruction d'équilibre par homogénéité dans un modèle modal de réseau
+Application au duoprisme (6,6)
+François McCluskey | Note technique 1.0.0 | 6 décembre 2026
+
+Résumé
+Dans un réseau fini connecté, des couplages positifs inverse carré des longueurs, multipliés par des fonctions des angles, donnent des fréquences proportionnelles à l'inverse de la taille. À actions modales égales et fixées, l'énergie est donc strictement décroissante sous dilatation. Nous formulons et démontrons l'absence de configuration stationnaire libre finie dans cette classe, y compris en présence d'une énergie supplémentaire uniquement angulaire. Un calcul reproductible illustre le résultat sur le graphe du duoprisme (6,6), avec 36 sommets et 72 arêtes. Il s'agit d'une application du théorème classique d'Euler sur les fonctions homogènes ; aucune priorité mathématique ni nouvelle loi physique n'est revendiquée.
+
+1. Définition du modèle et statut des hypothèses
+Soit un graphe fini connecté G=(V,E), comportant n >= 2 sommets. Ses sommets occupent des positions r_i dans R^d. Chaque longueur d'arête ell_e est strictement positive. Les variations admissibles comprennent une homothétie r -> rho r, rho > 0, au moins dans un voisinage de chaque configuration considérée. Il n'y a pas de taille imposée par les bords.
+
+L'incidence orientée B possède une ligne par arête. L'orientation choisie n'influence pas le Laplacien. Avec une longueur de référence ell_0 > 0, posons t_e=ell_e/ell_0 et g_e=t_e^(-2) h_e(phi), où h_e > 0 est une fonction continûment différentiable de variables de forme phi invariantes par homothétie. Les angles entre arêtes en sont un exemple. Le choix inverse carré est une LOI CONSTITUTIVE CONDITIONNELLE du témoin, pas une propriété démontrée de parois optiques ou de CHU.
+
+L(r) = B^T diag(g_e(r)) B.
+omega_j(r) = omega_0 sqrt(lambda_j(r)), j=1,...,n-1.
+E_ad(r) = J omega_0 Tr' sqrt(L(r)).
+
+La prime exclut le mode uniforme de valeur propre nulle. Le graphe connecté et les poids positifs garantissent n-1 valeurs propres positives. omega_0 > 0 est une fréquence angulaire de référence en s^(-1), et J > 0 une action par mode en joules-secondes. Les longueurs et les positions ont des unités de longueur ; g et L sont sans dimension ; E_ad est en joules. Les actions égales et figées définissent ici un potentiel réduit adiabatique. Elles ne décrivent pas des échanges cohérents non adiabatiques entre modes. Les dégénérescences positives ne rendent pas la trace de la racine carrée singulière : on travaille sur le sous-espace fixe orthogonal au mode uniforme.
+
+2. Proposition et preuve
+PROPOSITION. Sous les hypothèses précédentes, E_ad n'admet aucun point stationnaire libre fini. Il en va de même pour E_total=E_ad+W si W est différentiable et invariant sous homothétie.
+
+PREUVE. Écrivons r=rho r_hat avec rho sans dimension. Les angles ne changent pas et toutes les longueurs sont multipliées par rho. Par conséquent :
+
+L(rho r_hat) = rho^(-2) L(r_hat),
+E_ad(rho r_hat) = A(r_hat)/rho,
+A(r_hat) = J omega_0 Tr' sqrt(L(r_hat)) > 0.
+
+La force généralisée conjuguée à rho est donc
+F_rho = -d E_ad / d rho = A/rho^2 > 0.
+
+Comme W(rho r_hat)=W(r_hat), sa dérivée radiale est nulle. La dérivée du potentiel total dans une direction admissible est strictement négative. Il ne peut donc être stationnaire. De façon équivalente, l'identité d'Euler donne somme_i r_i · grad_i E_total = -E_ad < 0. CQFD.
+
+Cette force généralisée a des unités d'énergie puisque rho est sans dimension. Une force conjuguée à une longueur R=ell_0 rho vaut F_R=F_rho/ell_0. Il s'agit d'une tendance interne à changer de taille, pas d'une force nette de propulsion : lorsque les h_e ne dépendent que d'angles internes, l'énergie est invariante par translation et la somme des forces sur les sommets est nulle.
+
+3. Ce que le rappel angulaire peut et ne peut pas faire
+À forme fixée, d²E_ad/d rho²=2A/rho³ est positif. Cette courbure positive ne constitue pas un minimum : la pente reste non nulle. Une énergie dépendant seulement d'angles peut sélectionner une forme à taille imposée, mais elle ne compense pas la force de dilatation dans le système libre de cette proposition.
+
+Si une contribution matérielle W dépend aussi de la taille, une condition nécessaire d'équilibre devient rho W_rho=E_ad. Elle n'est pas suffisante : toutes les dérivées de forme doivent également s'annuler. Si le potentiel total est deux fois continûment différentiable, à un véritable point stationnaire avec E_rhorho > 0, la positivité de la Hessienne totale sur les coordonnées relatives s'évalue par le complément de Schur E_zz - E_zrho E_rhorho^(-1) E_rhoz. Une Hessienne définie positive fournit un minimum local strict ; les directions nulles exigent une analyse supplémentaire. Aucune contribution matérielle n'est choisie ici pour forcer un équilibre.
+
+Une échelle intrinsèque de matériau pourrait modifier l'homogénéité sans apport d'énergie extérieur. Des contraintes de bord ou une autre loi de couplage changeraient également les hypothèses. La proposition n'exclut pas ces possibilités.
+
+4. Application au duoprisme (6,6)
+Avec i,j dans {0,...,5}, les coordonnées de référence sont
+r_ij = ell_0 (cos(2pi i/6), sin(2pi i/6), cos(2pi j/6), sin(2pi j/6)).
+Les arêtes relient (i,j) à (i+1,j) et à (i,j+1), indices modulo 6. Il y a 36 sommets, 72 arêtes et quatre voisins par sommet. Toutes les longueurs valent ell_0 au point de référence. Le graphe est le produit cartésien C6 x C6, avec un plongement décrit dans R^4. Une dimension de cet espace mathématique n'est pas, par ce seul calcul, une dimension physique des matériaux.
+
+Pour h_e=1, le spectre de L est lambda_ab=4-2cos(2pi a/6)-2cos(2pi b/6). Il contient un zéro et 35 valeurs positives. Le contrôle reconstruit B, diagonalise le Laplacien, compare ce spectre à la formule, puis applique des dilatations à la configuration et à une forme perturbée déterministe. Il vérifie E(rho r)=E(r)/rho et le bilan de force radiale. Les résultats sont fournis en unités J omega_0=1 et ell_0=1 :
+
+E_ad(r_0) = 68.73872072990432 (arrondi numérique).
+F_rho(rho=1) = 68.73872072990432.
+Norme du gradient cartésien au point régulier = E_ad/sqrt(72) = 8.100935926367276.
+Courbure dans la direction radiale cartésienne unitaire = 2 E_ad/72 = 1.9094089091640087.
+
+Le gradient au point régulier est colinéaire à r_0 par les symétries du graphe ; l'identité d'Euler fixe sa norme. Les différences finies centrées sont contrôlées avec deux pas, 0.001 et 0.0005. Leurs erreurs sont d'ordre deux. Ces nombres sont des approximations à virgule flottante, et non des certificats d'arithmétique exacte. Le résultat d'absence de point stationnaire repose sur la preuve, non sur un balayage numérique.
+
+5. Portée physique et limites
+La contribution de cette note est l'énoncé explicite des hypothèses, la preuve de l'obstruction et une illustration reproductible sur cette géométrie. Elle ne fournit ni loi de paroi, ni jonction, ni normalisation électromagnétique matérielle. Elle ne dérive pas le modèle scalaire des canaux creux hexagonaux ou du solveur Photon X publié précédemment [1]. Ce sont des modèles distincts.
+
+Les positions et l'énergie modale constituent ici une réduction conditionnelle. Si géométrie et vibration doivent désigner le même degré de liberté dans CHU, leur identification canonique et l'énergie comptée une seule fois restent à définir. Aucune masse émergente, nouvelle force, gravité ou interprétation cosmologique n'est déduite. L'absence d'équilibre statique dans cette classe ne prouve pas à elle seule l'absence de toute trajectoire bornée dans une autre dynamique, ni une instabilité de Lyapunov de tout état mobile.
+
+L'argument est un corollaire élémentaire de l'homogénéité d'Euler, pas un nouveau théorème général revendiqué. À titre de contexte classique distinct, Jackman et Montgomery [2, p. 402] emploient l'identité de Lagrange-Jacobi pour un potentiel homogène dans le problème à N corps. Leur potentiel attractif et leur dynamique ne sont pas ceux de cette note. Cette vérification bibliographique ciblée ne constitue pas une revue exhaustive de priorité.
+
+6. Reproduction, provenance et attribution
+Exécuter python verification.py dans le dossier de la note, avec NumPy (version utilisée consignée dans RESULTATS.json). Le script génère RESULTATS.json et figure_homogeneite.svg ; il ne requiert ni fichier privé ni connexion. Il reconstruit entièrement le graphe, le spectre et les contrôles. MANIFESTE.json donne tailles et SHA-256 des pièces distribuées ; SHA256SUMS.txt donne séparément l'empreinte de l'archive. Une empreinte vérifie l'intégrité, pas la nouveauté scientifique ni une priorité juridique.
+
+Travail issu de la recherche de François McCluskey. Assistance IA : Codex a contribué à la formulation, à l'audit de la preuve, à l'écriture et à l'exécution des contrôles fournis. Claude a contribué par relecture des hypothèses et de l'obstruction d'homogénéité ; sa propre exécution déclarée n'est pas présentée comme une réplication indépendante du présent paquet. Ce document n'a pas fait l'objet d'une évaluation par les pairs. Les échanges privés ne sont pas inclus. La vérification dynamique non adiabatique, encore distincte, n'est pas publiée comme résultat dans cette version.
+
+Texte, figure et données : CC BY 4.0, François McCluskey, 2026. Code original : MIT. Voir LICENSES.txt et LICENSE-MIT.txt. Version autonome 1.0.0 ; la publication Photon X 1.0.0 [1] et ses fichiers restent inchangés.
+
+Références
+[1] François McCluskey, Forces optiques et compatibilité mécanique dans un modèle scalaire Photon X : calcul reproductible et limites, version 1.0.0, 2026. https://doi.org/10.5281/zenodo.24873943
+[2] Connor Jackman et Richard Montgomery, No hyperbolic pants for the 4-body problem with strong potential, Pacific Journal of Mathematics 280(2), 2016, p. 401-410. DOI : https://doi.org/10.2140/pjm.2016.280.401 ; texte : https://msp.org/pjm/2016/280-2/pjm-v280-n2-p06-s.pdf
